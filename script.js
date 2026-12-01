@@ -1,3 +1,5 @@
+const SUPABASE_URL = 'https://xxxx.supabase.co';
+const SUPABASE_KEY = 'eyJ...';
 // ===== CONFIG =====
 const SUPABASE_URL = 'https://SEU-PROJETO.supabase.co';
 const SUPABASE_KEY = 'SUA_ANON_PUBLIC_KEY';
