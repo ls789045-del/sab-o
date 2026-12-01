@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sabão Natural – Loja Artesanal</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topo">
+    <h1>🧼 Sabão Natural</h1>
+    <nav>
+      <button id="btnAdmin" class="btn-link">Admin</button>
+      <button id="btnCarrinho" class="btn-carrinho">🛒 Carrinho <span id="contador">0</span></button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h2>Sabonetes artesanais para cuidar da sua pele</h2>
+    <p>Ingredientes naturais, feitos à mão com carinho.</p>
+  </section>
+
+  <!-- LOJA -->
+  <main id="loja" class="container">
+    <h2>Nossos produtos</h2>
+    <div id="produtos" class="grid"></div>
+  </main>
+
+  <!-- ADMIN (CRUD) -->
+  <main id="admin" class="container oculto">
+    <h2>Painel de produtos</h2>
+    <form id="formProduto" class="form">
+      <input type="hidden" id="pId" />
+      <input id="pNome" placeholder="Nome" required />
+      <input id="pDescricao" placeholder="Descrição" />
+      <input id="pPreco" type="number" step="0.01" min="0" placeholder="Preço (R$)" required />
+      <input id="pImagem" placeholder="URL da imagem" />
+      <input id="pEstoque" type="number" min="0" placeholder="Estoque" required />
+      <div class="linha">
+        <button type="submit" class="btn">Salvar</button>
+        <button type="button" id="btnCancelar" class="btn btn-sec">Limpar</button>
+      </div>
+    </form>
+    <div id="listaAdmin"></div>
+
+    <h2>Pedidos recebidos</h2>
+    <div id="listaPedidos"></div>
+  </main>
+
+  <!-- CARRINHO -->
+  <aside id="carrinho" class="carrinho">
+    <div class="carrinho-topo">
+      <h3>Seu carrinho</h3>
+      <button id="fecharCarrinho" class="btn-link">✕</button>
+    </div>
+    <div id="itensCarrinho"></div>
+    <div class="total">Total: <strong id="total">R$ 0,00</strong></div>
+    <button id="btnFinalizar" class="btn">Finalizar compra</button>
+  </aside>
+  <div id="fundo" class="fundo oculto"></div>
+
+  <!-- CHECKOUT -->
+  <div id="modalCheckout" class="modal oculto">
+    <form id="formCheckout" class="modal-box">
+      <h3>Finalizar compra</h3>
+      <input id="cNome" placeholder="Seu nome" required />
+      <input id="cTelefone" placeholder="Telefone / WhatsApp" required />
+      <input id="cEndereco" placeholder="Endereço completo" required />
+      <p>Total: <strong id="totalCheckout"></strong></p>
+      <div class="linha">
+        <button type="submit" class="btn">Confirmar pedido</button>
+        <button type="button" id="cancelarCheckout" class="btn btn-sec">Voltar</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="rodape">© 2026 Sabão Natural – Todos os direitos reservados</footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
